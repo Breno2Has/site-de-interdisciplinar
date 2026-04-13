@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saúde Mirim</title>
+  <meta name="description" content="Sistema simples para lembrar medicamentos, com login, cadastro e controle de horários.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <!-- AUTH -->
+    <section id="view-auth" class="auth-view">
+      <div class="auth-card card shadow-lg border-0">
+        <div class="card-body p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="brand-badge mx-auto mb-3"><i class="bi bi-capsule-pill"></i></div>
+            <h1 class="h3 fw-bold mb-2">Saúde Mirim</h1>
+            <p class="text-muted mb-0">Seu controle de medicamentos em um só lugar</p>
+          </div>
+
+          <ul class="nav nav-pills nav-fill mb-4" id="authTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#pane-login" type="button" role="tab">Entrar</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="signup-tab" data-bs-toggle="pill" data-bs-target="#pane-signup" type="button" role="tab">Criar conta</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="pane-login" role="tabpanel">
+              <form id="loginForm" class="vstack gap-3">
+                <div>
+                  <label class="form-label" for="loginEmail">E-mail</label>
+                  <input id="loginEmail" type="email" class="form-control form-control-lg" placeholder="seu.email@exemplo.com" required>
+                </div>
+                <div>
+                  <label class="form-label" for="loginPassword">Senha</label>
+                  <input id="loginPassword" type="password" class="form-control form-control-lg" placeholder="••••••••" required>
+                </div>
+                <button class="btn btn-primary btn-lg w-100" type="submit">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>Entrar
+                </button>
+              </form>
+
+              <div class="divider my-4"><span>ou continue com</span></div>
+
+              <div class="d-grid gap-2">
+                <button id="googleLogin" class="btn btn-outline-secondary btn-lg" type="button">
+                  <i class="bi bi-google me-2"></i>Continuar com Google
+                </button>
+                <button id="appleLogin" class="btn btn-outline-dark btn-lg" type="button">
+                  <i class="bi bi-apple me-2"></i>Continuar com Apple
+                </button>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-signup" role="tabpanel">
+              <form id="signupForm" class="vstack gap-3">
+                <div>
+                  <label class="form-label" for="signupName">Nome completo</label>
+                  <input id="signupName" type="text" class="form-control form-control-lg" placeholder="Seu nome" required>
+                </div>
+                <div>
+                  <label class="form-label" for="signupEmail">E-mail</label>
+                  <input id="signupEmail" type="email" class="form-control form-control-lg" placeholder="seu.email@exemplo.com" required>
+                </div>
+                <div>
+                  <label class="form-label" for="signupPassword">Senha</label>
+                  <input id="signupPassword" type="password" class="form-control form-control-lg" placeholder="Crie uma senha" required minlength="6">
+                </div>
+                <div>
+                  <label class="form-label" for="signupPhone">Telefone <span class="text-muted">(opcional)</span></label>
+                  <input id="signupPhone" type="tel" class="form-control form-control-lg" placeholder="(xx) xxxxx-xxxx">
+                </div>
+                <button class="btn btn-success btn-lg w-100" type="submit">
+                  <i class="bi bi-person-plus me-2"></i>Criar conta
+                </button>
+              </form>
+
+              <div class="divider my-4"><span>ou crie com</span></div>
+
+              <div class="d-grid gap-2">
+                <button id="googleSignup" class="btn btn-outline-secondary btn-lg" type="button">
+                  <i class="bi bi-google me-2"></i>Criar com Google
+                </button>
+                <button id="appleSignup" class="btn btn-outline-dark btn-lg" type="button">
+                  <i class="bi bi-apple me-2"></i>Criar com Apple
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="view-app" class="app-view d-none">
+      <nav class="navbar navbar-expand-lg navbar-dark app-nav">
+        <div class="container-fluid px-3 px-md-4">
+          <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+            <span class="brand-badge brand-badge-sm"><i class="bi bi-capsule-pill"></i></span>
+            Saúde Mirim
+          </a>
+
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <span class="navbar-text d-none d-md-inline text-white-50" id="userNameLabel">Usuário</span>
+            <button id="btnLogout" class="btn btn-light btn-sm" type="button">
+              <i class="bi bi-box-arrow-right me-1"></i>Sair
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="container py-4 py-md-5">
+        <section class="hero-card card border-0 shadow-sm mb-4">
+          <div class="card-body p-4 p-md-5">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8">
+                <span class="badge text-bg-success-subtle text-success-emphasis rounded-pill mb-3">Controle de medicamentos</span>
+                <h2 class="display-6 fw-bold mb-3">Seu cuidado diário, simples e organizado.</h2>
+                <p class="lead text-secondary mb-0">
+                  Cadastre remédios, acompanhe horários, marque o status das doses e mantenha o histórico atualizado.
+                </p>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="stats-grid">
+                  <div class="stat-box">
+                    <span>Total</span>
+                    <strong id="statTotal">0</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>Pendentes</span>
+                    <strong id="statPending">0</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>Tomados</span>
+                    <strong id="statTaken">0</strong>
+                  </div>
+                  <div class="stat-box">
+                    <span>Hoje</span>
+                    <strong id="statToday">0</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-4">
+          <div class="col-xl-7">
+            <div class="section-card card border-0 shadow-sm h-100">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                  <div>
+                    <h3 class="h4 mb-1">Medicamentos</h3>
+                    <p class="text-muted mb-0">Cards organizados com status, horário e próxima dose.</p>
+                  </div>
+
+                </div>
+
+                <div id="medList" class="row g-3"></div>
+
+                <div id="emptyState" class="empty-state text-center py-5 d-none">
+                  <div class="empty-icon mx-auto mb-3"><i class="bi bi-box-seam"></i></div>
+                  <h4 class="h5">Nenhum medicamento cadastrado</h4>
+                  <p class="text-muted mb-0">Clique no botão flutuante para adicionar o primeiro medicamento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-5">
+            <div class="section-card card border-0 shadow-sm h-100 mb-4">
+              <div class="card-body p-4">
+                <h3 class="h4 mb-1">Lembretes de hoje</h3>
+                <p class="text-muted mb-4">Veja os horários próximos e o status de cada dose.</p>
+                <div id="reminderList" class="vstack gap-3"></div>
+                <div id="emptyReminder" class="empty-state small text-center py-4 d-none">
+                  <i class="bi bi-alarm"></i>
+                  <p class="mb-0 mt-2">Os lembretes serão gerados automaticamente a partir dos remédios cadastrados.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-card card border-0 shadow-sm">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <h3 class="h4 mb-1">Histórico recente</h3>
+                    <p class="text-muted mb-0">Ações executadas no sistema.</p>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>Medicamento</th>
+                        <th>Horário</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="historyTable">
+                      <tr>
+                        <td colspan="3" class="text-center text-muted py-4">Sem registros por enquanto.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="fab" type="button" data-bs-toggle="modal" data-bs-target="#medicineModal" aria-label="Adicionar medicamento">
+        <i class="bi bi-plus-lg"></i>
+      </button>
+    </section>
+  </main>
+
+  <!-- MODAL MEDICAMENTO -->
+  <div class="modal fade" id="medicineModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header">
+          <h5 class="modal-title">Adicionar medicamento</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="medicineForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="medName">Nome do medicamento</label>
+              <input id="medName" class="form-control" required placeholder="Ex.: Amoxicilina">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="medType">Tipo</label>
+              <select id="medType" class="form-select" required>
+                <option value="pílula">Pílula</option>
+                <option value="dosagem">Dosagem</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+
+            <div id="groupQuantity" class="col-md-4">
+              <label class="form-label" for="medQuantity">Quantidade por dia</label>
+              <input id="medQuantity" type="number" min="1" class="form-control" placeholder="Ex.: 2">
+            </div>
+            <div id="groupHours" class="col-md-4">
+              <label class="form-label" for="medIntervalHours">Intervalo (horas)</label>
+              <input id="medIntervalHours" type="number" min="1" class="form-control" placeholder="Ex.: 8">
+            </div>
+            <div id="groupDose" class="col-md-4">
+              <label class="form-label" for="medDose">Dosagem</label>
+              <input id="medDose" class="form-control" placeholder="Ex.: 500mg">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="medNotes">Observações</label>
+              <textarea id="medNotes" class="form-control" rows="3" placeholder="Ex.: tomar após as refeições"></textarea>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Salvar medicamento</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header">
+          <h5 class="modal-title">Editar medicamento</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="editForm" class="row g-3">
+            <input type="hidden" id="editId">
+            <div class="col-md-6">
+              <label class="form-label" for="editName">Nome do medicamento</label>
+              <input id="editName" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="editType">Tipo</label>
+              <select id="editType" class="form-select" required>
+                <option value="pílula">Pílula</option>
+                <option value="dosagem">Dosagem</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+            <div id="editGroupQuantity" class="col-md-4">
+              <label class="form-label" for="editQuantity">Quantidade por dia</label>
+              <input id="editQuantity" type="number" min="1" class="form-control">
+            </div>
+            <div id="editGroupHours" class="col-md-4">
+              <label class="form-label" for="editIntervalHours">Intervalo (horas)</label>
+              <input id="editIntervalHours" type="number" min="1" class="form-control">
+            </div>
+            <div id="editGroupDose" class="col-md-4">
+              <label class="form-label" for="editDose">Dosagem</label>
+              <input id="editDose" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="editNotes">Observações</label>
+              <textarea id="editNotes" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EXCLUIR -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">Excluir medicamento</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="mb-0">Tem certeza que deseja excluir este medicamento?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SWITCH TIME -->
+  <div class="modal fade" id="switchTimeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header">
+          <h5 class="modal-title">Ajustar horário?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="mb-0">Este medicamento foi tomado fora do horário. Deseja reajustar a próxima dose automaticamente a partir de agora?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Não</button>
+          <button type="button" class="btn btn-primary" id="acceptSwitchBtn">Sim, ajustar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastApp" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">Pronto.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
